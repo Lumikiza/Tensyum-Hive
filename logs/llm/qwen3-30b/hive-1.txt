@@ -1,19 +1,19 @@
 # Tensyum-Hive: a run's log, as the machine the run was started on wrote it.
 # model: Qwen3-30B-A3B, whole: about 61 GB of weights in 16 bits (its published files), on processors only
 # machines: 8 of Microsoft Azure's Standard_E8as_v6 in West US, in one placement group: AMD EPYC 9V74, 8 virtual cores and 64 GB each; no GPU; each holds an eighth of every matrix, 8.2 GB
+# way: Tensyum-Hive: the machines exchange directly with one another, one to one
 # run: 30 November 2026, ended 07:56 UTC, run 1 of 3; 16 tokens: the prompt's 5 ("The capital of France is") and 11 generated
 # answer: "The capital of France is Paris. The capital of the United Kingdom is London." (the saved token ids, read with the model's vocabulary)
-# time: 5.284 s for the 16 tokens, from the last machine's load to the end: 0.330 s a token (the three runs: 5.284, 5.178 and 5.289 s; the median 0.330 s a token)
-# outputs: the token ids, SHA-256 d892dfa77b80e5a24f19b625fd47de84be007deba4261901609d9c493952c5a7; the logits' series, SHA-256 a2b80061ae1afaa182fa9365160ada7cebd3e162f06921b389b6526385b66052
+# time: 5.284 s for the 16 tokens, from the last machine's load to the end: 0.330 s a token
+# outputs: outputs/token-ids.npy, SHA-256 d892dfa77b80e5a24f19b625fd47de84be007deba4261901609d9c493952c5a7; outputs/logits-series.csv, SHA-256 a2b80061ae1afaa182fa9365160ada7cebd3e162f06921b389b6526385b66052
 # binary: SHA-256 12feeba4a4622bc00b1e3ead6b5f85173ae62671eeed3ec16267b5c864673512
 #
 # In this file a machine's address is machine-N (its place in the device line; proc: is machine 1, where the run was
-# started), the 16 lines naming the arrays loaded are left out, and a saved file is named without its folder.
-# Nothing else is changed.
+# started); the 16 lines naming the arrays loaded are left out; a saved file is named without its folder. Nothing else
+# is changed.
 #
-# Reading it: a band is one machine's part of the run. A band's "waited" counts from that band's own load, so it
-# holds the wait for the last machine to load; the time of the tokens is the line "from the last band's load to
-# the end".
+# Reading it: a band is one machine's part of the run. A band's "waited" counts from that band's own load, so it holds
+# the wait for the last machine to load; the time of the tokens is the line "from the last band's load to the end".
 
 split: the cut by outputs, as asked: each matrix's rows shared by the bands, each product's outputs gathered
 device: split over proc:cpu 'out' 0..1 + remote:machine-2:cpu 'out' 1..2 + remote:machine-3:cpu 'out' 2..3 + remote:machine-4:cpu 'out' 3..4 + remote:machine-5:cpu 'out' 4..5 + remote:machine-6:cpu 'out' 5..6 + remote:machine-7:cpu 'out' 6..7 + remote:machine-8:cpu 'out' 7..8 (bands of 8 'out', halo 0, 0 verified, each band an actor)
