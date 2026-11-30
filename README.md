@@ -15,6 +15,7 @@ Versão em português: [README.pt-BR.md](README.pt-BR.md).
 | **Qwen3-235B-A22B**, whole: 470 GB of weights in 16 bits | 8 processor machines of 64 GB, no GPU | **0.99 s a token** | [logs/llm/qwen3-235b/](logs/llm/qwen3-235b/) |
 | **Qwen3-30B-A3B**, whole: about 61 GB of weights | the same 8 machines | **0.33 s a token** (three runs) | [logs/llm/qwen3-30b/](logs/llm/qwen3-30b/) |
 | **41 programs** of seven areas | one processor machine, no GPU | each program's result as a SHA-256 | [logs/programs/](logs/programs/) |
+| **An encrypted search**: 1,048,576 biometric templates, encrypted | 14 processor machines in 14 regions of the world, two formations | 0 wrong answers; one SHA-256 of the result on both formations | [logs/encrypted-search/](logs/encrypted-search/) |
 
 - **No machine holds the 235B model alone.** Each holds one eighth of it: 59.9 GB of its 64 GB.
 - **The answers.** To "The capital of France is", the 235B wrote "Paris. The capital of Italy is Rome. The capital" and the 30B
@@ -69,6 +70,36 @@ In a log, a "band" is one machine's part of the run.
 One line a program: its name (the first word is its area), the seconds it took, `state` (the SHA-256 of all the program's data
 at the end of the run) and `program` (the first 8 digits of the SHA-256 of the program's text). The line under it holds the
 program's own measures, where it has them: the count of wrong answers of an encrypted search, an error, a sum.
+
+## The encrypted search: 14 machines across the world
+
+A server holds 1,048,576 biometric templates of 128 numbers, encrypted, and receives one encrypted probe. It computes the probe's
+score against every template **without decrypting anything**; only the key's holder can read the result. One template is the
+probe's own, planted. The templates are synthetic, drawn by the program. The work is divided among 14 processor machines of
+Microsoft Azure (8 virtual cores and 32 GB each), started from a machine in São Paulo that holds no part of it.
+
+- **Formation A:** 9 AMD EPYC 9V74 and 5 Intel Xeon 8573C, in 14 regions of Asia, Oceania, Europe and the United States.
+- **Formation B:** 14 Intel Xeon 8573C, in 14 other regions of the Americas, Europe, Asia, Africa and the Middle East.
+
+| the search | | formation A | formation B |
+|---|---|---|---|
+| **BGV** (exact integers) | templates whose result differs from the same computation in the clear | **0** | **0** |
+| | the result's fingerprint (all its data) | `db134db7c1859c22` | `db134db7c1859c22` |
+| | time | 39.9 s | 40.6 s |
+| | the most memory a machine used | 1.7 GB | 1.7 GB |
+| **CKKS** (approximate numbers) | scores farther than 10⁻⁴ from the clear ones | **0** | **0** |
+| | the largest error | 1.19 × 10⁻⁵ | 1.19 × 10⁻⁵ |
+| | the result's fingerprint (all its data) | `09c2bab8d6e95d3d` | `09c2bab8d6e95d3d` |
+| | time | 428.5 s | 432.8 s |
+| | the most memory a machine used | 9.7 GB | 9.7 GB |
+
+**The same bits on two different sets of machines, of two makers, in 28 regions.** That holds for CKKS too, whose numbers are
+approximate.
+
+How to read a search log: `wrong_answers` (BGV) and `wrong_scores` (CKKS) count the templates whose encrypted result differs from
+the clear computation's; `planted_answer` and `top_answer` are the planted template's result and the best one; `state fingerprint`
+is the first 16 digits of the SHA-256 of all the program's data at the end; a line `the plan N MB; peak M MB` a machine is the
+memory planned for it before the run and the most it used; `wall` is the run's whole time.
 
 ## How to check
 

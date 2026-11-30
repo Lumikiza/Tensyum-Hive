@@ -13,7 +13,8 @@
 # is changed.
 #
 # Reading it: a band is one machine's part of the run. A band's "waited" counts from that band's own load, so it holds
-# the wait for the last machine to load; the time of the tokens is the line "from the last band's load to the end".
+# the wait for the last machine to load; the run's time without the loads is the line "from the last band's load to
+# the end".
 
 split: the cut by outputs, as asked: each matrix's rows shared by the bands, each product's outputs gathered
 device: split over proc:cpu 'out' 0..1 + remote:machine-2:cpu 'out' 1..2 + remote:machine-3:cpu 'out' 2..3 + remote:machine-4:cpu 'out' 3..4 + remote:machine-5:cpu 'out' 4..5 + remote:machine-6:cpu 'out' 5..6 + remote:machine-7:cpu 'out' 6..7 + remote:machine-8:cpu 'out' 7..8 (bands of 8 'out', halo 0, 0 verified, each band an actor)

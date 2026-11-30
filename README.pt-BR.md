@@ -16,6 +16,7 @@ English version: [README.md](README.md).
 | **Qwen3-235B-A22B**, inteiro: 470 GB de pesos em 16 bits | 8 máquinas de processador de 64 GB, sem GPU | **0,99 s por token** | [logs/llm/qwen3-235b/](logs/llm/qwen3-235b/) |
 | **Qwen3-30B-A3B**, inteiro: cerca de 61 GB de pesos | as mesmas 8 máquinas | **0,33 s por token** (três rodadas) | [logs/llm/qwen3-30b/](logs/llm/qwen3-30b/) |
 | **41 programas** de sete áreas | uma máquina de processador, sem GPU | o resultado de cada programa como um SHA-256 | [logs/programs/](logs/programs/) |
+| **Uma busca cifrada**: 1.048.576 templates biométricos, cifrados | 14 máquinas de processador em 14 regiões do mundo, duas formações | 0 respostas erradas; um só SHA-256 do resultado nas duas formações | [logs/encrypted-search/](logs/encrypted-search/) |
 
 - **Nenhuma máquina guarda o modelo 235B sozinha.** Cada uma guarda um oitavo dele: 59,9 GB dos seus 64 GB.
 - **As respostas.** Para "The capital of France is", o 235B escreveu "Paris. The capital of Italy is Rome. The capital" e o 30B
@@ -71,6 +72,37 @@ Num log, uma "band" é a parte de uma máquina na rodada.
 Uma linha por programa: o nome (a primeira palavra é a área), os segundos que levou, `state` (o SHA-256 de todos os dados do
 programa no fim da rodada) e `program` (os 8 primeiros dígitos do SHA-256 do texto do programa). A linha abaixo traz as medidas
 do próprio programa, quando ele as tem: a contagem de respostas erradas de uma busca cifrada, um erro, uma soma.
+
+## A busca cifrada: 14 máquinas pelo mundo
+
+Um servidor guarda 1.048.576 templates biométricos de 128 números, cifrados, e recebe uma consulta cifrada. Ele calcula a
+pontuação da consulta contra cada template **sem decifrar nada**; só quem tem a chave lê o resultado. Um dos templates é o da
+própria consulta, plantado. Os templates são sintéticos, gerados pelo programa. O trabalho é dividido entre 14 máquinas de
+processador do Microsoft Azure (8 núcleos virtuais e 32 GB cada), comandadas de uma máquina em São Paulo que não guarda parte
+nenhuma dele.
+
+- **Formação A:** 9 AMD EPYC 9V74 e 5 Intel Xeon 8573C, em 14 regiões da Ásia, da Oceania, da Europa e dos Estados Unidos.
+- **Formação B:** 14 Intel Xeon 8573C, em outras 14 regiões das Américas, da Europa, da Ásia, da África e do Oriente Médio.
+
+| a busca | | formação A | formação B |
+|---|---|---|---|
+| **BGV** (inteiros exatos) | templates cujo resultado difere da mesma conta em claro | **0** | **0** |
+| | a impressão digital do resultado (todos os dados) | `db134db7c1859c22` | `db134db7c1859c22` |
+| | tempo | 39,9 s | 40,6 s |
+| | a maior memória usada por uma máquina | 1,7 GB | 1,7 GB |
+| **CKKS** (números aproximados) | pontuações a mais de 10⁻⁴ das em claro | **0** | **0** |
+| | o maior erro | 1,19 × 10⁻⁵ | 1,19 × 10⁻⁵ |
+| | a impressão digital do resultado (todos os dados) | `09c2bab8d6e95d3d` | `09c2bab8d6e95d3d` |
+| | tempo | 428,5 s | 432,8 s |
+| | a maior memória usada por uma máquina | 9,7 GB | 9,7 GB |
+
+**Os mesmos bits em dois conjuntos diferentes de máquinas, de dois fabricantes, em 28 regiões.** Isso vale também para o CKKS,
+cujos números são aproximados.
+
+Como ler o log de uma busca: `wrong_answers` (BGV) e `wrong_scores` (CKKS) contam os templates cujo resultado cifrado difere da
+conta em claro; `planted_answer` e `top_answer` são o resultado do template plantado e o melhor; `state fingerprint` são os 16
+primeiros dígitos do SHA-256 de todos os dados do programa no fim; uma linha `the plan N MB; peak M MB` por máquina é a memória
+planejada para ela antes da rodada e o máximo que ela usou; `wall` é o tempo total da rodada.
 
 ## Como conferir
 
