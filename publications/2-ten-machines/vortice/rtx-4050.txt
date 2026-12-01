@@ -1,0 +1,9 @@
+machine 13th Gen Intel(R) Core(TM) i7-13620H, 16 cores, 31 GB; device ignix:0; binary 06839aabc388cda5
+T128: ok, 128^3, 24 bits, wall 2.0 s, run block 553.3 ms, 379.0 million cells a second, host peak 196 MiB
+  energy series db0389310b77ba888be1ee5b5c91394b17324625dde5958e7fe73e3576671e9f
+  saved field   60bfd2d99bf986ad49cd4a34302cfac6c9f26e6fbf5bb71ce7f47faec4ed2c59 (159383680 bytes)
+  2,1744.2739017058057,2097152 3,1742.9174850515922,2097152 
+T512h: ok, 512^3, 11 bits, wall 116.3 s, run block 28316.7 ms, 474.0 million cells a second, host peak 10952 MiB
+  energy series 0740b096e76dbd8e0f07acc5af2d8e7e387b59d7ab71264f67d7bd49fcc01141
+  saved field   afa736b7b551878e25736fdf82ed1b9c14120f2735c5291933030a0c69f1f03f (10200547456 bytes)
+  2,111815.15875585025,134217728 3,111786.60180793224,134217728 

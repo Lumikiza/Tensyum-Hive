@@ -15,6 +15,7 @@ Each post has a folder with every number it gives, the log and the line it stand
 | # | the post | its folder |
 |---|---|---|
 | 1 | **gpt-oss-120b (117 billion parameters) on 8 processor machines, no GPU:** 0.106 s a token after the first, the same tokens and logits in every run, and the same bits on 15 machines mixing AMD and Intel processors (1 December 2026) | [publications/1-117b-without-gpu/](publications/1-117b-without-gpu/) |
+| 2 | **The same program, the same result bit for bit, on ten machines of four makers:** 41 programs of seven areas on six graphics cards (NVIDIA, AMD, Intel, Apple) and four processors (Intel, AMD, Arm); a flow of 134 million cells, the same 10.2 GB file on six machines of three makers (the report of 28 November 2026) | [publications/2-ten-machines/](publications/2-ten-machines/) |
 
 ## What the logs show
 

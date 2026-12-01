@@ -1,0 +1,69 @@
+machine 13th Gen Intel(R) Core(TM) i7-13620H, 16 cores, 31 GB; device ignix:0
+binary 06839aabc388cda5
+ai-attention: ok, 0.7 s, state 954f29105357f95fbb1713a94a822025edeb246754daa641284d6017b34a1fdc, program 0793a7f0
+  total = 13.9786542
+ai-gemm: ok, 1.4 s, state fd6cf7217aee3ae6c2afaeae427383ef58117ebabc4da47a9cf855fe9be0157c, program 0fb484d1
+  total = 26.73879764
+ai-one_canvas: ok, 0.6 s, state b9fcd52ab425ef8cd3d6a47baace743ddf083aa5e2d994fcdf16bf3f6011115d, program 650f701c
+  changed = 3843; differ = 0
+ai-order: ok, 0.6 s, state 6efcbdfa12ba7ae3bcd0b9f97713ebb55e5c6923406e8985a4c3699c4d749970, program ea7a7004
+  reached = 48757; total = 3154343
+ai-stacked: ok, 0.3 s, state 126dcfb03d14cdbd3b38a230e054c16b431262afb74de5bf2f14d8f14a7b4c95, program d8e8cdb8
+  changed = 3059; differ = 0
+ai-step: ok, 0.6 s, state 2f011e7beacc7577e8b547029840554e27017bfa4c1d2f503f8b2de87eb0f0f9, program 11c40a03
+  changed = 3834; unequal_fine = 0; unequal_coarse = 0; differ = 0; differ_coarse = 0; differ_moved = 0; differ_moved_coarse = 0
+ai-transformer: ok, 0.7 s, state 077c29bd14e0c2ac2a617aabe6ae7ad4fc3fee2be30feb138193b6c9b5a6ed16, program 4802bd34
+  energy = 11.2835925
+cfd-cfd_cavity3d: ok, 1.5 s, state e484c013981e14eb1f49c421c16ed44ceedb0016e499ab5471ffc9b5ba140a03, program d90e3ec1
+  mass = 512.0001919; u_min = -0.2482663542; w_min = -0.1846669167
+cfd-cfd_cavity: ok, 0.7 s, state 8afb5b7c2e99dc79bd2f3722f4eb74fefe8dbfd385a1f10b2b07e5c9ee4f2a4b, program d55b6b5e
+  ghia_max = 0.1126740351; ghia_mean_sq = 0.003209266066
+cfd-cfd_cavity_vec: ok, 0.5 s, state d38b444f9f46f29fe08606b3a8cd285e3c92b1e842c10d2e4267888d3606ef18, program e51595a7
+cfd-cfd_d3q19: ok, 0.7 s, state 55bf2a67b2eab39a049234bb611ecbae673a4ed9a39e0c49f97820ef8de77093, program 281c54e3
+cfd-cfd_tgv1600: ok, 0.7 s, state 9c31f8d30ba34a9fed6a7f8bd950fa6578ad61fc25ad8d875d8e29684b02579e, program 8b0b9df0
+cfd-cfd_tgv1600_fixed16: ok, 1.0 s, state 1125bc148c95e8bd4f73c5d780f8c51e964ce3231991d6ad9d412a8ab4dc52ef, program ee323753
+crypto-bfv16k: ok, 0.5 s, state 0786b04725868061a465ce97dc8bca7411612d4bdb6fc05a759afc0dbd6ee2d8, program ac214be7
+  wrong_sum = 0; wrong_combination = 0; wrong_with_another_key = 14347; noise_sum = 1036; noise_combination = 1924
+crypto-bfv_max: ok, 2.4 s, state aa20f877ce795048c56bb1488e765f0d630a8546b8fa67d063c6740e59d1a6cf, program c0ea58a9
+  wrong = 0; wrong_with_another_key = 1833568; noise_max = 1323
+crypto-bgv_batch: ok, 2.2 s, state 930d7b15f45462f8597f4a5b0efca5071a3bb9ca7098655a92fa935e52149fdc, program 1a4b2f5a
+  wrong = 0; noise_bits = 34.07568359
+crypto-bgv_max: ok, 1.0 s, state 8552dc2bf25ced442f0e9a7040b4381906253d9cf83642a8ba93e1efb4f53859, program 0ead6a82
+  wrong = 0; wrong_with_another_key = 65337; noise_max = 42715417
+crypto-bgv_mul: ok, 0.7 s, state e7344a3adc58ff1eced882a8ffa73f3296c792753958e34b339b284c5c54020b, program bee1a3ea
+  wrong_relinearised = 0; wrong_three_parts = 0; wrong_with_another_key = 3065; noise_relinearised = 24775472; noise_three_parts = 14489102
+crypto-camera: ok, 1.1 s, state 6864af7bd8758f71307f79da630562fd5938d9d80979ef674f90339b51f72435, program a4a7cc74
+  total_wrong = 0; slots_checked = 4032; largest_value = 9000; noise_bits = 23.46188545
+crypto-ckks: ok, 1.3 s, state 752ce4ccfc2d6f9eefe4bfe78238066bd0655a6e14aae9845b8dd36ccbfa92de, program dd845f08
+  error_of_the_sum = 6.794929504e-05; error_of_the_product = 5.829334259e-05; error_with_another_key = 8.372006093e+10
+crypto-ckks_depth: ok, 2.2 s, state 9492336f6e9e7dd661310d257639fe07301f6c7e50b192401bd49c43bd20f4fe, program 4e2270b3
+  error_at_depth = 3.546476364e-05; largest_value = 0.6712757349
+crypto-fields: ok, 21.2 s, state 5bdaeeae826f35db30d9b7b6a230fdd585ab42c0109365f030a0ab46f6ccc8ed, program 706c103d
+  size_error = 0; total_wrong = 0; slots_checked = 2097152; noise_bits = 29.02619362; coherence = 0.9671072301; velocities_right = 0; velocities_asked = 0; velocity_error = 0
+crypto-ntt: ok, 0.4 s, state 2a29426afa0731bfc19c693c9cc865a68bbeceabbf0ec828adb6662e8f2926b2, program 345c0b4b
+  wrong = 0
+crypto-pnns: ok, 5.4 s, state 2cae02690157e59b25979e781e5929c4e4623fd30fa64330ccb4f43085ada656, program 65b1e5b7
+  scores_wrong = 0; documents = 65536; top_score = 666099; planted_score = 666099; noise_bits = 29.56582069
+crypto-psi: ok, 5.5 s, state 716f3c27535f05bac96ac134c2b1e8106d16b50e9478c5a14cfbb111e7015df9, program 88d8bf7a
+  found_items = 1000; clear_items = 1000; disagree = 0; cuckoo_fails = 0; largest_bin = 43; noise_bits = 38.05925751
+crypto-rlwe: ok, 0.4 s, state eeae06eb64262b3dfdc78f16777de747ea657d5f0167c615f1d435f4ab1c88c8, program c7f0b9b4
+  wrong_sum = 0; wrong_combination = 0; wrong_with_another_key = 926; noise_sum = 196; noise_combination = 427
+identity-biometria_ckks: ok, 12.3 s, state f045c0a73471edd95d3d8a9b63cc170ddcbd24ebe16b21f0fc09281f3727a27a, program f7844ef3
+  wrong_scores = 0; templates = 65536; max_error = 1.109531149e-05; planted_answer = 0.1588106006; top_answer = 0.1588106006; coef_bits = 20.01132202
+identity-biometria: ok, 13.8 s, state 4974dc5f37a547a2d1d473f0d7bb2d3ba4fafebf59635f160f438d418b397552, program e8b8e6fe
+  wrong_answers = 0; templates = 65536; matches_in_clear = 1; planted_answer = 1; noise_bits = 30.00271797; top_answer = 1; answers_sum = 1
+language-cascade: ok, 0.5 s, state 1b31915bc9ff4bf458c43c05246dbdbc8b063d4803e5d92ab1080cd7b44f2d36, program 48479509
+language-degradation: ok, 0.5 s, state 1357f43dcc66944f6386e62250b4678be1b5016a11f078a63c9d991fd161dcfa, program 1997031c
+language-fire_montecarlo: ok, 0.6 s, state 207acbfbeb93c8e5ec0157dbb963af30717e7a83f15673d7c0529c629d340431, program 486ed7f4
+language-heat: ok, 0.5 s, state 5c2614729f4616b27ff5a4c2bf74ac3b7e7ef931f3a773d2ae5535b027302f6b, program 9cf04679
+language-heat_mx8: ok, 0.4 s, state dfe3eb32bdddc96094e381d27fb9f884f8a4b326905f83b046f31c56d0bae0e3, program f4fbe53c
+language-spacetime4d: ok, 0.4 s, state 33cd617d6a90330050b402af10837ff67a9160036ffce0f8a057e8b8827f1689, program cd9a5792
+language-spectrum_filter: ok, 0.7 s, state cda9a92fb8ec549ab06c3d6f9e5006063ecb3c073447ab7eee3e70ae9007da02, program d20fc59e
+quantum-quantum_grover: ok, 0.5 s, state 5474ec19cfdeefb2222d4e4a089dd8329130061825b9cef74ac6983864952fa5, program 3b6ca6db
+quantum-quantum_qft: ok, 0.5 s, state 23048ef2e993813f1cc7bb3f55682025e28b56d0ba785fde1aa04456532cd3f9, program 1411b2ec
+seismic-mamute-case: ok, 0.7 s, state b246cc2d299cc6c17dd654692c15be966232ee410a26115fa08c48cc27d8512e, program 5679f39e
+  energy = 10533.27196
+seismic-salt3d: ok, 0.7 s, state ee0105835b88faff0e47665f660a3d80aa13e8aef552afbf6b09be02e05df6c7, program 214aa4a0
+seismic-seismic2d: ok, 0.5 s, state f98d06069fd9a5fb21b86b791b960796af4416d5f973c1f905126ec763cbc634, program a06d9760
+seismic-seismic_gather: ok, 0.7 s, state 63e0158f26a0605e37b8fc5300ab396f427d96bf037017156e6599570f8b3f80, program 46beb7a5
+seismic-wave3d_exact: ok, 0.6 s, state 9d9678bbc0168bdafb62356ee441f92106b6c7d9eaaba5c4a421326ea779253c, program 50cfb657

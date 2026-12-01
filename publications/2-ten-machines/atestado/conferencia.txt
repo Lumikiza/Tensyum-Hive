@@ -1,0 +1,9 @@
+ok   the report signed by the chip's key (VCEK, ECDSA P-384): OU = Engineering, C = US, L = Santa Clara, ST = CA, O = Advanced Micro Devices, CN = SEV-VCEK
+ok   the chip's key certified by AMD's chain as AMD publishes it: OU = Engineering, C = US, L = Santa Clara, ST = CA, O = Advanced Micro Devices, CN = SEV-Genoa; OU = Engineering, C = US, L = Santa Clara, ST = CA, O = Advanced Micro Devices, CN = ARK-Genoa
+ok   the machine's root the one AMD publishes: ARK sha256 4C:65:98:D1:9C:18:71:9C…
+ok   the runtime claims bound to the report (REPORT_DATA = SHA-256 of the claims): 1233 bytes of claims, report type 2, hash type 1
+ok   the policy: debugging off: policy 0x3001f
+     report version 5, signature algorithm 1, the guest at VMPL 0, guest SVN 3
+     measurement 6587d41e46995d71808f7d92d859e0ed093bea3c55a342c866a20cd1a213ae4e20241bdbc44d5255222da65cce1c7f48
+     reported TCB 0c00000000001c58, chip id b659c6efd9f7bee9…
+     the claims' keys: keys, user-data, vm-configuration

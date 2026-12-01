@@ -1,0 +1,9 @@
+machine AMD EPYC 9V64 32-Core Processor, 8 cores, 31 GB; device amd; binary 078f45d4c34bb1b1
+T128: ok, 128^3, 24 bits, wall 4.0 s, run block 491.7 ms, 426.5 million cells a second, host peak 220 MiB
+  energy series db0389310b77ba888be1ee5b5c91394b17324625dde5958e7fe73e3576671e9f
+  saved field   60bfd2d99bf986ad49cd4a34302cfac6c9f26e6fbf5bb71ce7f47faec4ed2c59 (159383680 bytes)
+  2,1744.2739017058057,2097152 3,1742.9174850515922,2097152 
+T512h: ok, 512^3, 11 bits, wall 48.2 s, run block 13568.7 ms, 989.2 million cells a second, host peak 1998 MiB
+  energy series 0740b096e76dbd8e0f07acc5af2d8e7e387b59d7ab71264f67d7bd49fcc01141
+  saved field   afa736b7b551878e25736fdf82ed1b9c14120f2735c5291933030a0c69f1f03f (10200547456 bytes)
+  2,111815.15875585025,134217728 3,111786.60180793224,134217728 

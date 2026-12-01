@@ -1,0 +1,10 @@
+machine 13th Gen Intel(R) Core(TM) i7-13620H, 16 cores; device ignix:0; binary 06839aabc388cda5
+F256: ok, the film at 256^3, 200 frames, 14200 steps, 151 s, run block 145770.2 ms
+  film r+g+b bc6601a0ee3742a6ab737a4067fd1adbf6e104393dcf683dc216b8644e7f9c92
+  film r     2c4493bc14bb203bd78c941b4b63f216b0e0d1e73736f639f5aa074fb584dbfc
+  film g     16c0014cc14719c30726e1d014fcf777897a3092ea8f71396ab2fb1d3bada39d
+  film b     426fcda932bdb2505ed4d3d455f154f40c5b12e0ca2145c9c581db27c786cab1
+S512: ok, the series at 512^3, 80 samples, 28240 steps, 6130 s, run block 6126094.5 ms
+  energy.csv ed85ef479a8ab53d9e6cebe78befe5f6e8a5f022c60df260f24ce464812341ec
+  enstrophy.csv 1d11a1c4dbb9399760b5a058d1d3705a3f4a5878f237b0defd25019ef36d2b27
+  face.npy ae46edc57d983443e0c1a5181974f178587eb1c9d7cef6ab8ae35d0a20ebe5f3

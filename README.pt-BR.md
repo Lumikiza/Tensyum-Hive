@@ -16,6 +16,7 @@ Cada publicação tem uma pasta com cada número que ela dá, o log e a linha em
 | # | a publicação | a pasta |
 |---|---|---|
 | 1 | **gpt-oss-120b (117 bilhões de parâmetros) em 8 máquinas de processador, sem GPU:** 0,106 s por token depois do primeiro, os mesmos tokens e logits em todas as rodadas, e os mesmos bits em 15 máquinas misturando processadores AMD e Intel (1º de dezembro de 2026) | [publications/1-117b-without-gpu/](publications/1-117b-without-gpu/README.pt-BR.md) |
+| 2 | **O mesmo programa, o mesmo resultado bit a bit, em dez máquinas de quatro fabricantes:** 41 programas de sete áreas em seis placas de vídeo (NVIDIA, AMD, Intel, Apple) e quatro processadores (Intel, AMD, Arm); um escoamento de 134 milhões de células, o mesmo arquivo de 10,2 GB em seis máquinas de três fabricantes (o laudo de 28 de novembro de 2026) | [publications/2-ten-machines/](publications/2-ten-machines/README.pt-BR.md) |
 
 ## O que os logs mostram
 

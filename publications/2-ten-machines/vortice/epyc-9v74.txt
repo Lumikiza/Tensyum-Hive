@@ -1,0 +1,13 @@
+machine AMD EPYC 9V74 80-Core Processor, 4 cores, 15 GB; device cpu; binary 06839aabc388cda5
+T128: ok, 128^3, 24 bits, wall 5.1 s, run block 4107.9 ms, 51.1 million cells a second, host peak 171 MiB
+  energy series db0389310b77ba888be1ee5b5c91394b17324625dde5958e7fe73e3576671e9f
+  saved field   60bfd2d99bf986ad49cd4a34302cfac6c9f26e6fbf5bb71ce7f47faec4ed2c59 (159383680 bytes)
+  2,1744.2739017058057,2097152 3,1742.9174850515922,2097152 
+T512h: ok, 512^3, 11 bits, wall 630.3 s, run block 571986.0 ms, 23.5 million cells a second, host peak 11761 MiB
+  energy series 0740b096e76dbd8e0f07acc5af2d8e7e387b59d7ab71264f67d7bd49fcc01141
+  saved field   afa736b7b551878e25736fdf82ed1b9c14120f2735c5291933030a0c69f1f03f (10200547456 bytes)
+  2,111815.15875585025,134217728 3,111786.60180793224,134217728 
+T512: ok, 512^3, 24 bits, wall 491.1 s, run block 310961.2 ms, 43.2 million cells a second, host peak 11731 MiB
+  energy series 0722833afbf275c1a1d4c969027be5d3bb84c6151d6698a222b92d2088f7a086
+  saved field   916c86f1bd9df715fc392718184ba85f561c49f6ea58af816da6d42cace82a8a (10200547456 bytes)
+  2,111825.69266130355,134217728 3,111809.95196383008,134217728 

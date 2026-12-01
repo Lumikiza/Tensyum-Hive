@@ -1,0 +1,3 @@
+cases 42; machines 10; the same state on every machine 41; the same on those that ran it 1; different 0 []
+by area {'ai': 7, 'cfd': 6, 'crypto': 13, 'identity': 2, 'language': 7, 'quantum': 2, 'seismic': 5}
+ran {'RTX 4050': 42, 'Tesla T4 a': 42, 'Tesla T4 b': 42, 'Intel UHD': 42, 'Apple M1 GPU': 42, 'Radeon V710': 42, 'i7-13620H': 41, 'Xeon': 41, 'EPYC 9V74': 41, 'Apple M1 CPU': 41}

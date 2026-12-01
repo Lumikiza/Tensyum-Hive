@@ -1,0 +1,15 @@
+machine AMD EPYC 9V64 32-Core Processor, 8 cores; device amd; binary 078f45d4c34bb1b1
+F256: ok, the film at 256^3, 200 frames, 14200 steps, 270 s, run block 261403.9 ms
+  film r+g+b bc6601a0ee3742a6ab737a4067fd1adbf6e104393dcf683dc216b8644e7f9c92
+  film r     2c4493bc14bb203bd78c941b4b63f216b0e0d1e73736f639f5aa074fb584dbfc
+  film g     16c0014cc14719c30726e1d014fcf777897a3092ea8f71396ab2fb1d3bada39d
+  film b     426fcda932bdb2505ed4d3d455f154f40c5b12e0ca2145c9c581db27c786cab1
+S512: ok, the series at 512^3, 80 samples, 28240 steps, 3904 s, run block 3896591.1 ms
+  energy.csv ed85ef479a8ab53d9e6cebe78befe5f6e8a5f022c60df260f24ce464812341ec
+  enstrophy.csv 1d11a1c4dbb9399760b5a058d1d3705a3f4a5878f237b0defd25019ef36d2b27
+  face.npy ae46edc57d983443e0c1a5181974f178587eb1c9d7cef6ab8ae35d0a20ebe5f3
+F512: ok, the film at 512^3, 200 frames, 28400 steps, 3944 s, run block 3936690.6 ms
+  film r+g+b 002cc52040649bdcb5860daf74247092db90b7fa063eed75a63e6f51c2627cc4
+  film r     c2c5b752e998d447a3ee2c3fa2db07ce8bd0009dd851141f24dbb658dda6eccd
+  film g     15cf6c44b5128e5d2f29050b45b615ad6217799f48307270b878ad619ae03837
+  film b     e3cfac756c0a5ea890ec115f1473559dd434c5f83fba7c14bb9b508f1ef17be7

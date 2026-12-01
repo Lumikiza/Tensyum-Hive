@@ -1,0 +1,5 @@
+machine Intel(R) Xeon(R) CPU @ 2.00GHz, 4 cores, 31 GB; device cpu; binary 06839aabc388cda5
+T128: ok, 128^3, 24 bits, wall 10.1 s, run block 9255.0 ms, 22.7 million cells a second, host peak 172 MiB
+  energy series db0389310b77ba888be1ee5b5c91394b17324625dde5958e7fe73e3576671e9f
+  saved field   60bfd2d99bf986ad49cd4a34302cfac6c9f26e6fbf5bb71ce7f47faec4ed2c59 (159383680 bytes)
+  2,1744.2739017058057,2097152 3,1742.9174850515922,2097152 

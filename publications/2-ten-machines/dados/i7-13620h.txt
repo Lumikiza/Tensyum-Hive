@@ -1,0 +1,6 @@
+machine 13th Gen Intel(R) Core(TM) i7-13620H, 16 cores, 31 GB; device cpu
+binary 06839aabc388cda5
+crypto-credit: ok, 6.2 s, state b43164481da4ce9c40fa1068a27c1cc54054d3e5bb312147541a61332001289c, program 0c26e999
+  right_in_the_clear = 4861; tested = 6000; defaults_tested = 1349; largest_gap = 0.0002927780151; largest_score = 29.57059479; decisions_changed = 0; right_encrypted = 4861
+language-zonal: ok, 0.0 s, state e5967d1c494c55bfb8d1fd6a70ae2c5ee9c14e6afc1e79ffbe78cde75bd24b29, program 49162866
+  mean_zone1 = 19.10752825; max_zone1 = 30.39999962; hot_zone1 = 0; mean_zone2 = 36.69917159
