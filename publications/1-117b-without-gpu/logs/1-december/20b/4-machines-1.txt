@@ -1,0 +1,44 @@
+# Tensyum-Hive: a run's log, as the machine the run was started on wrote it.
+# model: gpt-oss-20b (OpenAI's open model: 21 billion parameters, 32 experts a layer), whole, on processors only
+# machines: 4 of the 8 machines below: 8 of Microsoft Azure's Standard_E8as_v6 in West US, in one placement group: AMD EPYC 9V74, 8 virtual cores and 64 GB each; no GPU; the experts in their published 4 bits
+# run: 1 December 2026, ended 18:08 UTC; run 1 of 3 on 4 machine(s)
+# question: "The capital of France is" (5 tokens), then 11 tokens written: " Paris.\"\n    # Test with a non-existent article\n"
+# time: the machines' median turn after the first 0.0898 s a token: 11.1 tokens a second
+# outputs: outputs/20b-token-ids.npy, SHA-256 923df607b3112778defc4e55e29d88a8568743b978396a10610ca081d949b3d4; outputs/20b-logits-series.csv, SHA-256 85cc0c31e08511ab15d7f1dc0750ded4828987f428c09ae65e10e633e2fbc9fc
+# binary: SHA-256 6d0d9b91520f1aa8b15cc46ab9ab214ea47ddf196ac01557cff3ca90764218e0
+#
+# In this file a machine's address is machine-N (its place in the device line; proc: is machine 1, where the run was
+# started); the 21 lines naming the arrays loaded are left out; the cut's line keeps how the matrices are shared, not
+# the names of the arrays and steps it lists (the program's own). Nothing else is changed.
+#
+# Reading it: a band is one machine's part of the run. A band's "waited" counts from that band's own load, so it holds
+# the wait for the last machine to load; the run's time without the loads is the line "from the last band's load to
+# the end".
+
+start 2026-12-01T18:07:29Z
+split: the cut by outputs, as asked: each matrix's rows shared by the bands, each product's outputs gathered
+device: split over proc:cpu 'out' 0..1 + remote:machine-2:cpu 'out' 1..2 + remote:machine-3:cpu 'out' 2..3 + remote:machine-4:cpu 'out' 3..4 (bands of 4 'out', halo 0, 0 verified, each band an actor)
+(21 lines naming the arrays loaded: left out)
+saved ids.npy
+saved logits.csv
+tensyum band 0 turns: repeat 0: 16 turns, the first 23.3955 s, then 0.0901 s a turn (the median of 14; 0.0798 to 0.1229)
+tensyum band 2 turns: repeat 0: 16 turns, the first 0.3242 s, then 0.0898 s a turn (the median of 14; 0.0789 to 0.1235)
+tensyum band 1 turns: repeat 0: 16 turns, the first 14.6146 s, then 0.0896 s a turn (the median of 14; 0.0798 to 0.1235)
+tensyum band 3 turns: repeat 0: 16 turns, the first 0.1451 s, then 0.0899 s a turn (the median of 14; 0.0784 to 0.1237)
+split: 1552 exchanges, 19167232 rows sent, 0 rows verified the same on two bands
+split: proc:cpu: computed 1.096 s, waited 23.709 s since the last move
+split: remote:machine-2:cpu: computed 0.894 s, waited 15.133 s since the last move
+split: remote:machine-3:cpu: computed 0.906 s, waited 0.830 s since the last move
+split: remote:machine-4:cpu: computed 0.909 s, waited 0.647 s since the last move
+split: rows across processes 220569600 bytes, 220569600 bytes on the wire (100.0%)
+split: 6 joints between bands of other processes, 18624 frames and 220569600 bytes of rows written on them; a hop 82 µs (the median of the bands' joints)
+split: the coordinator passed 0 bytes between bands of other processes
+split: 1.570 s from the last band's load to the end
+split: proc:cpu: the plan 4340 MB; peak 4888 MB, its engine's channels 4340 MB, 65949 MB available before it opened; the process 6 MB as it started, 2548 MB with its engine open
+split: remote:machine-2:cpu: the plan 4340 MB; peak 4887 MB, its engine's channels 4340 MB, 66141 MB available before it opened; the process 5 MB as it started, 2547 MB with its engine open
+split: remote:machine-3:cpu: the plan 4340 MB; peak 4888 MB, its engine's channels 4340 MB, 66343 MB available before it opened; the process 6 MB as it started, 2548 MB with its engine open
+split: remote:machine-4:cpu: the plan 4340 MB; peak 4888 MB, its engine's channels 4340 MB, 66308 MB available before it opened; the process 6 MB as it started, 2548 MB with its engine open
+split: the coordinator's process: peak 11 MB
+9313 kernel runs, 36.5 M pixels updated in 69.0 ms (529 Mpx/s), 16 measurements
+wall 73.38 s, coordinator maxrss 4773048 kB
+end 2026-12-01T18:08:42Z

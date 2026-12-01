@@ -1,0 +1,29 @@
+# Tensyum-Hive: a run's log, as the machine the run was started on wrote it.
+# model: gpt-oss-20b (OpenAI's open model: 21 billion parameters, 32 experts a layer), whole, on processors only
+# machine: the author's laptop: an Intel Core i7-13620H (16 threads) and 32 GB of memory (31 GiB); no GPU used
+# run: 1 December 2026, ended 18:25 UTC; run 3 of 3
+# question: "The capital of France is" (5 tokens), then 11 tokens written: " Paris.\"\n    # Test with a non-existent article\n"
+# time: the median turn after the first 0.1888 s a token: 5.3 tokens a second
+# outputs: outputs/20b-token-ids.npy, SHA-256 923df607b3112778defc4e55e29d88a8568743b978396a10610ca081d949b3d4; outputs/20b-logits-series.csv, SHA-256 85cc0c31e08511ab15d7f1dc0750ded4828987f428c09ae65e10e633e2fbc9fc: the AMD machines' bits
+# binary: the laptop's own build, SHA-256 d7b56ebecc5e89cbbff693014f9ba82cac83116da45c548b04af49749ca94ace
+#
+# In this file the 21 lines naming the arrays loaded are left out; a saved file is named without its folder; the cut's
+# line keeps how the matrices are shared, not the names of the arrays and steps it lists (the program's own). Nothing
+# else is changed.
+#
+# Reading it: a band is one machine's part of the run. A band's "waited" counts from that band's own load, so it holds
+# the wait for the last machine to load; the run's time without the loads is the line "from the last band's load to
+# the end".
+
+split: the cut by outputs, as asked: each matrix's rows shared by the bands, each product's outputs gathered
+device: split over proc:cpu 'out' 0..1 (bands of 1 'out', halo 0, 0 verified, each band an actor)
+(21 lines naming the arrays loaded: left out)
+saved ids-3.npy
+saved logits-3.csv
+tensyum band 0 turns: repeat 0: 16 turns, the first 0.2136 s, then 0.1888 s a turn (the median of 14; 0.1491 to 0.2406)
+split: 0 exchanges, 0 rows sent, 0 rows verified the same on two bands
+split: 3.056 s from the last band's load to the end
+split: proc:cpu: the plan 13778 MB; peak 16121 MB, its engine's channels 13778 MB, 25566 MB available before it opened; the process 4 MB as it started, 10162 MB with its engine open
+split: the coordinator's process: peak 10 MB
+9313 kernel runs, 36.5 M pixels updated in 6.3 ms (5755 Mpx/s), 16 measurements
+wall 109.92 s, maxrss 15743296 kB

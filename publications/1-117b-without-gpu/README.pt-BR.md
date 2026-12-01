@@ -3,7 +3,9 @@
 **Cristiano Lima do Sacramento** (Lumikiza) · a publicação de 1º de dezembro de 2026 · [English version](README.md)
 
 O gpt-oss-120b, o modelo aberto da OpenAI (117 bilhões de parâmetros, 128 especialistas por camada), rodado inteiro em 8 máquinas
-de processador, sem GPU, pelo Tensyum-Hive. Cada número da publicação é uma linha de um log desta pasta.
+de processador, sem GPU, pelo Tensyum-Hive; e o gpt-oss-20b (21 bilhões de parâmetros) em 1 a 8 dessas máquinas e num notebook.
+Cada número da publicação é uma linha de um log desta pasta. Uma velocidade em tokens por segundo é um sobre o tempo por token
+depois do primeiro.
 
 | a publicação diz | onde está | marca |
 |---|---|---|
@@ -15,12 +17,18 @@ de processador, sem GPU, pelo Tensyum-Hive. Cada número da publicação é uma 
 | **os mesmos bits em 15 máquinas misturando processadores AMD e Intel** | `logs/30-november/15-machines.txt`: os ids e os logits de `8-machines.txt`, bit a bit | medido |
 | **cada máquina guarda cerca de 9,4 GB do modelo** | a linha `the plan 9348 MB` de cada máquina nos logs de 1º de dezembro (30.235 MB em 30 de novembro, abaixo) | medido |
 | o caminho usual: uma GPU de 80 GB | o anúncio do gpt-oss pela OpenAI (agosto de 2025): o gpt-oss-120b "roda de forma eficiente numa única GPU de 80 GB" | publicado |
+| **gpt-oss-120b: 9,4 tokens por segundo nas 8 máquinas** | um sobre 0,106 s, o tempo por token depois do primeiro acima | por construção |
+| **gpt-oss-20b: 7,6 tokens por segundo numa máquina, 11,4 nas 8** | `logs/1-december/20b/1-machines-1.txt` a `-3` (0,138, 0,130, 0,132 s por token depois do primeiro: a mediana 0,132) e `8-machines-1.txt` a `-3` (0,088, 0,085, 0,092: a mediana 0,088); em 2 máquinas 9,1 e em 4 10,5 (`2-machines-*`, `4-machines-*`) | medido |
+| **gpt-oss-20b num notebook de 32 GB: 5,3 tokens por segundo** | `logs/1-december/20b/laptop-1.txt` a `-3`: 0,137, 0,188 e 0,189 s por token depois do primeiro, a mediana 0,188 (a primeira rodada antes de o notebook esquentar); o pico de memória 15,7 GB | medido |
+| **128 usuários ao mesmo tempo nas 8 máquinas: 30 tokens por segundo no total com o 20b, 22 com o 120b** | `logs/1-december/20b/users-128.txt` (29,9; de 1 a 256 usuários em `users-*.txt`, 256 somando menos de 5%); o 120b: publicação 7 | medido |
+| **os bits do 20b iguais nas máquinas AMD e num notebook Intel** | `outputs/20b-token-ids.npy` (`923df607…`) e `outputs/20b-logits-series.csv` (`85cc0c31…`): os mesmos em todos os logs de um usuário do 20b, os das máquinas e os do notebook | medido |
 
 ## A pergunta e a resposta
 
 O prompt é "The capital of France is" (5 tokens). O modelo escreveu " Paris.\n\nGreat! If you have any more questions" (11
 tokens). Os 16 ids dos tokens estão em `outputs/token-ids.npy`; voltam a esse texto com o vocabulário do próprio modelo
-(`tokenizer.json` de `openai/gpt-oss-120b` no Hugging Face).
+(`tokenizer.json` de `openai/gpt-oss-120b` no Hugging Face). O gpt-oss-20b, com o mesmo prompt, escreveu " Paris.\"\n    # Test with a
+non-existent article\n" (`outputs/20b-token-ids.npy`).
 
 ## As máquinas
 
