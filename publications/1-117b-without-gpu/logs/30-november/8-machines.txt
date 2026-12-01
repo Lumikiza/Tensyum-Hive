@@ -1,0 +1,50 @@
+# Tensyum-Hive: a run's log, as the machine the run was started on wrote it.
+# model: gpt-oss-120b (OpenAI's open model: 117 billion parameters, 128 experts a layer), whole, on processors only; that day's program widened the experts' weights to 16 bits on each machine
+# machines: 8 of Microsoft Azure's Standard_E8as_v6 in West US, in one placement group: AMD EPYC 9V74, 8 virtual cores and 64 GB each; no GPU; each holds a share of every matrix
+# run: 30 November 2026, ended 16:55 UTC; the formation of 8 machines
+# question: "The capital of France is" (5 tokens), then 11 tokens written: " Paris.\n\nGreat! If you have any more questions"
+# time: 4.069 s for the 16 tokens, from the last machine's load to the end: 0.2543 s a token
+# outputs: outputs/token-ids.npy, SHA-256 323f641ea4bd29035d7d0efcfe862ffda3d9bfd0a414526033851e4ffb4e0d70; outputs/logits-series-30-november.csv, SHA-256 06f1ec484697c57789e6e7d34697155b669b87f0f5227582d9f39ee5afb4ecf9
+# binary: SHA-256 b163482a2802db21abe3c40c54d9add2fba57917ff27a23e7aea61433edaf998
+#
+# In this file a machine's address is machine-N (its place in the device line; proc: is machine 1, where the run was
+# started); the 21 lines naming the arrays loaded are left out; the 48 lines of each channel's fingerprint are left
+# out (the state's fingerprint, all of them in one, kept). Nothing else is changed.
+#
+# Reading it: a band is one machine's part of the run. A band's "waited" counts from that band's own load, so it holds
+# the wait for the last machine to load; the run's time without the loads is the line "from the last band's load to
+# the end".
+
+start 2026-11-30T16:50:39Z
+split: the cut by outputs, as asked: each matrix's rows shared by the bands, each product's outputs gathered
+device: split over proc:cpu 'out' 0..1 + remote:machine-2:cpu 'out' 1..2 + remote:machine-3:cpu 'out' 2..3 + remote:machine-4:cpu 'out' 3..4 + remote:machine-5:cpu 'out' 4..5 + remote:machine-6:cpu 'out' 5..6 + remote:machine-7:cpu 'out' 6..7 + remote:machine-8:cpu 'out' 7..8 (bands of 8 'out', halo 0, 0 verified, each band an actor)
+(21 lines naming the arrays loaded: left out)
+saved ids.npy
+saved logits.csv
+(48 lines of each channel's fingerprint: left out; the state's fingerprint below)
+state fingerprint 353c04a9c62e8620
+split: 4048 exchanges, 27805696 rows sent, 0 rows verified the same on two bands
+split: proc:cpu: computed 2.565 s, waited 14.595 s since the last move
+split: remote:machine-2:cpu: computed 2.379 s, waited 23.814 s since the last move
+split: remote:machine-3:cpu: computed 2.450 s, waited 15.012 s since the last move
+split: remote:machine-4:cpu: computed 2.417 s, waited 19.229 s since the last move
+split: remote:machine-5:cpu: computed 2.638 s, waited 4.507 s since the last move
+split: remote:machine-6:cpu: computed 2.536 s, waited 25.452 s since the last move
+split: remote:machine-7:cpu: computed 2.597 s, waited 13.213 s since the last move
+split: remote:machine-8:cpu: computed 2.759 s, waited 0.885 s since the last move
+split: rows across processes 778559488 bytes, 778559488 bytes on the wire (100.0%)
+split: 28 joints between bands of other processes, 226688 frames and 778559488 bytes of rows written on them; a hop 91 µs (the median of the bands' joints)
+split: the coordinator passed 0 bytes between bands of other processes
+split: 4.069 s from the last band's load to the end
+split: proc:cpu: the plan 30235 MB; peak 30519 MB, its engine's channels 30235 MB, 66358 MB available before it opened; the process 6 MB as it started, 10 MB with its engine open
+split: remote:machine-2:cpu: the plan 30235 MB; peak 30519 MB, its engine's channels 30235 MB, 66364 MB available before it opened; the process 5 MB as it started, 9 MB with its engine open
+split: remote:machine-3:cpu: the plan 30235 MB; peak 30519 MB, its engine's channels 30235 MB, 66357 MB available before it opened; the process 6 MB as it started, 10 MB with its engine open
+split: remote:machine-4:cpu: the plan 30235 MB; peak 30519 MB, its engine's channels 30235 MB, 66363 MB available before it opened; the process 6 MB as it started, 10 MB with its engine open
+split: remote:machine-5:cpu: the plan 30235 MB; peak 30520 MB, its engine's channels 30235 MB, 66366 MB available before it opened; the process 6 MB as it started, 10 MB with its engine open
+split: remote:machine-6:cpu: the plan 30235 MB; peak 30519 MB, its engine's channels 30235 MB, 66365 MB available before it opened; the process 5 MB as it started, 10 MB with its engine open
+split: remote:machine-7:cpu: the plan 30235 MB; peak 30520 MB, its engine's channels 30235 MB, 66367 MB available before it opened; the process 5 MB as it started, 10 MB with its engine open
+split: remote:machine-8:cpu: the plan 30235 MB; peak 30520 MB, its engine's channels 30235 MB, 66327 MB available before it opened; the process 5 MB as it started, 10 MB with its engine open
+split: the coordinator's process: peak 14 MB
+12769 kernel runs, 51.1 M pixels updated in 122.9 ms (416 Mpx/s), 16 measurements
+wall 294.39 s, coordinator maxrss 48221356 kB
+end 2026-11-30T16:55:34Z

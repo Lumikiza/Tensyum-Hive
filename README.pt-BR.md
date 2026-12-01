@@ -1,6 +1,6 @@
 # Tensyum-Hive
 
-**Tensyum** é uma linguagem de programação e o seu compilador, criados por Cristiano Sacramento (Lumikiza). **Tensyum-Hive** é o
+**Tensyum** é uma linguagem de programação e o seu compilador, criados por Cristiano Lima do Sacramento (Lumikiza). **Tensyum-Hive** é o
 Tensyum em várias máquinas de processador trabalhando como uma só, sem GPU: um programa maior que qualquer uma das máquinas é
 dividido entre elas.
 
@@ -8,6 +8,14 @@ Este repositório guarda os **logs das rodadas**, como as máquinas os escrevera
 e o que saiu. Não tem código-fonte e não descreve como a linguagem ou o seu compilador funcionam.
 
 English version: [README.md](README.md).
+
+## Publicações
+
+Cada publicação tem uma pasta com cada número que ela dá, o log e a linha em que ele está, e as saídas para conferir.
+
+| # | a publicação | a pasta |
+|---|---|---|
+| 1 | **gpt-oss-120b (117 bilhões de parâmetros) em 8 máquinas de processador, sem GPU:** 0,106 s por token depois do primeiro, os mesmos tokens e logits em todas as rodadas, e os mesmos bits em 15 máquinas misturando processadores AMD e Intel (1º de dezembro de 2026) | [publications/1-117b-without-gpu/](publications/1-117b-without-gpu/README.pt-BR.md) |
 
 ## O que os logs mostram
 
@@ -124,4 +132,4 @@ de três rodadas de cada modo.
 
 ---
 
-A ideia, a arquitetura e as decisões do Tensyum são de Cristiano Sacramento.
+A ideia, a arquitetura e as decisões do Tensyum são de Cristiano Lima do Sacramento.
