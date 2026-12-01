@@ -1,56 +1,63 @@
 # Tensyum-Hive
 
-**Tensyum-Hive** runs large language models on standard processor machines, with no GPU, and gives the same answer, bit for bit,
-on any of them: a model larger than any one machine is divided among several, working as one. It is built on **Tensyum**, a
-programming language and its compiler created by Cristiano Lima do Sacramento (Lumikiza).
+**A 117-billion-parameter language model on 8 standard processor machines. No GPU. 0.106 s a token. The same answer, bit for bit,
+on every run and on processors of two makers.**
 
-This repository holds the **logs of runs**, as the machines wrote them, so that anyone can see what was run and what came out. It
-holds no source code and no program, and does not describe how the language or its compiler work.
+Tensyum-Hive runs large language models on the processors a datacenter already has: a model larger than any one machine is divided
+among several, which work as one. It is built on **Tensyum**, a programming language and its compiler created by Cristiano Lima do
+Sacramento (Lumikiza), in which every arithmetic operation is defined by the language itself, so the result does not depend on the
+processor, its maker or how many machines share the work.
 
 Versão em português: [README.pt-BR.md](README.pt-BR.md).
 
-## The results
+## In numbers
 
-| | result | where |
+gpt-oss-120b, OpenAI's open model (117 billion parameters), whole, on 8 Microsoft Azure machines of 8 virtual cores and 64 GB
+(AMD EPYC 9V74), 1 December 2026. Every number is a line of a log in this repository (*measured*).
+
+| | |
+|---|---|
+| **0.106 s** | a token after the first: about 9.4 tokens a second, faster than a person reads |
+| **no GPU** | 8 standard processor machines |
+| **9.4 GB** | of the model on each machine, its experts in the 4 bits OpenAI published them in |
+| **one SHA-256** | the same tokens and the same logits in every run; the same bits on 15 machines mixing AMD and Intel processors |
+| **22 tokens/s** | the hive's total with 128 users at once, each user given the very bits it would get alone |
+| **2.3×** | faster in one day of work on the same machines: 0.254 to 0.110 s a token over 16 tokens |
+
+## Against the usual way
+
+| | the usual way | Tensyum-Hive |
 |---|---|---|
-| 1 | **gpt-oss-120b (117 billion parameters) on 8 processor machines, no GPU:** 0.106 s a token after the first; the same tokens and logits in every run; the same bits on 15 machines mixing AMD and Intel processors (1 December 2026) | [publications/1-117b-without-gpu/](publications/1-117b-without-gpu/) |
-| 2 | **The same program, the same result bit for bit, on ten machines of four makers:** 41 programs of seven areas on six graphics cards (NVIDIA, AMD, Intel, Apple) and four processors (Intel, AMD, Arm); a flow of 134 million cells, the same 10.2 GB file on six machines of three makers (the report of 28 November 2026) | [publications/2-ten-machines/](publications/2-ten-machines/) |
-| 3 | **An encrypted search over 1,048,576 biometric templates:** about 40 s on 14 processor machines, 0 wrong answers, the same result bit for bit on two formations of machines of two makers, in 28 regions of the world (30 November 2026) | [logs/encrypted-search/](logs/encrypted-search/) |
+| the hardware for gpt-oss-120b | one GPU of 80 GB (OpenAI's announcement, August 2025: *published*) | 8 processor machines of 64 GB, no GPU (*measured*) |
+| the same question on other hardware | the numbers of an answer may change with the hardware and with the batch it is computed in (*published*: "Defeating Nondeterminism in LLM Inference", Thinking Machines, 2025) | the same bits on AMD and Intel processors, and for a user alone or among 127 others (*measured*) |
+
+What this gives: generative AI on hardware a company already knows how to run, with answers that can be reproduced and audited,
+bit for bit, on another machine of another maker.
+
+## The publications
 
 Each publication's folder has a page with every number it gives, the log and the line it stands on, and the outputs to check.
 
-## The encrypted search
-
-A server holds 1,048,576 biometric templates of 128 numbers, encrypted (BGV, exact integers), and receives one encrypted probe. It
-computes the probe's score against every template **without decrypting anything**; only the key's holder can read the result.
-One template is the probe's own, planted; the templates are synthetic, drawn by the program. The work is divided among 14
-processor machines of Microsoft Azure (8 virtual cores and 32 GB each), started from a machine in São Paulo that holds no part of
-it.
-
-- **Formation A:** 9 AMD EPYC 9V74 and 5 Intel Xeon 8573C, in 14 regions of Asia, Oceania, Europe and the United States.
-- **Formation B:** 14 Intel Xeon 8573C, in 14 other regions of the Americas, Europe, Asia, Africa and the Middle East.
-
-| | formation A | formation B |
+| | result | where |
 |---|---|---|
-| templates whose result differs from the same computation in the clear | **0** | **0** |
-| the result's fingerprint (all its data) | `db134db7c1859c22` | `db134db7c1859c22` |
-| time | 39.9 s | 40.6 s |
-| the most memory a machine used | 1.7 GB | 1.7 GB |
+| 1 | **gpt-oss-120b on 8 processor machines, no GPU:** 0.106 s a token after the first; the same tokens and logits in every run; the same bits on 15 machines of AMD and Intel (1 December 2026) | [publications/1-117b-without-gpu/](publications/1-117b-without-gpu/) |
+| 2 | **The same program, the same result bit for bit, on ten machines of four makers:** 41 programs of seven areas on six graphics cards (NVIDIA, AMD, Intel, Apple) and four processors (Intel, AMD, Arm) (the report of 28 November 2026) | [publications/2-ten-machines/](publications/2-ten-machines/) |
+| 7 | **Up to 128 users at once:** 22 tokens a second in all on the same 8 machines, 2.5 times a single user's, each user with the bits of its question alone (1 December 2026) | [publications/7-users-at-once/](publications/7-users-at-once/) |
 
-In a log, `wrong_answers` counts the templates whose encrypted result differs from the clear computation's; `planted_answer` and
-`top_answer` are the planted template's result and the best one; `state fingerprint` is the first 16 digits of the SHA-256 of all
-the program's data at the end; `wall` is the run's whole time.
+## The family
 
-## How to check
+| | |
+|---|---|
+| [Tensyum-CFD](https://github.com/Lumikiza/Tensyum-CFD) | fluid dynamics with the same bits on any maker's card, and films the simulation renders itself |
+| [Tensyum-Seismic](https://github.com/Lumikiza/Tensyum-Seismic) | seismic modelling and inversion, the same bits on NVIDIA and Apple, against Devito |
+| [Tensyum-Crypt](https://github.com/Lumikiza/Tensyum-Crypt) | computing on encrypted data: search over a million encrypted templates, a 117B model reading encrypted documents |
 
-- Each publication's page names, for every number, the file and the line it is in, and how to recompute it.
-- Each log's header gives the SHA-256 of its outputs and of its binary; `sha256sum` on the outputs gives the same.
+## What this repository holds
 
-## What was changed in the logs
-
-A machine's address is replaced by `machine-N`; the lines that name each array loaded, each channel's fingerprint (the state's,
-all of them in one, is kept) and the names of the program's arrays and steps are left out, as is a connection's notice as it
-closes; a saved file is named without its folder. Each log's header says what was left out. Nothing else is changed.
+The logs of runs, as the machines wrote them, and their outputs. No source code, no program, and nothing of how the language or its
+compiler work. In the logs a machine's address is `machine-N`; the lines naming the arrays loaded, each channel's fingerprint and
+the names of the program's arrays and steps are left out, as is a connection's notice as it closes; a saved file is named without
+its folder. Each log's header says what was left out.
 
 ---
 
